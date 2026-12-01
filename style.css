@@ -8,18 +8,24 @@
 }
 
 :root {
-  --bg: #fbfafb;
-  --card: #fffefe;
-  --ink: #111111;
-  --muted: #6b6863;
-  --link: #4a90d9;
-  --link-hover: #2563b0;
-  --border: rgba(0, 0, 0, 0.07);
-  --tag-bg: #ece9e2;
-  --tag-border: #d9d4cb;
+  color-scheme: light dark;
+  --bg: light-dark(#fbfafb, #191918);
+  --card: light-dark(#fffefe, #222221);
+  --ink: light-dark(#111111, #eceae4);
+  --muted: light-dark(#6b6863, #b0aea7);
+  --link: light-dark(#316dab, #9fc7fb);
+  --link-hover: light-dark(#2563b0, #c4ddff);
+  --border: light-dark(rgba(0, 0, 0, 0.07), #3d3d38);
+  --tag-bg: light-dark(#ece9e2, #302f2b);
+  --tag-border: light-dark(#d9d4cb, #48463f);
+  --card-text: light-dark(#333, #dedcd5);
+  --tag-text: light-dark(#444, #d1cfc6);
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --col: 600px;
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 html {
   scroll-behavior: smooth;
@@ -53,8 +59,9 @@ a:hover {
 
 /* ── Nav ────────────────────────────────────────────────── */
 nav {
-  padding: 22px 0 18px;
+  padding: 12px 0;
   display: flex;
+  align-items: center;
   gap: 18px;
   font-size: 14px;
 }
@@ -72,6 +79,23 @@ nav a:hover {
 nav a.active {
   font-weight: 500;
 }
+
+.theme-toggle {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--tag-border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { background: var(--tag-bg); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.theme-toggle svg { display: block; margin: auto; }
+.theme-toggle[aria-pressed="true"] .moon,
+.theme-toggle[aria-pressed="false"] .sun { display: none; }
 
 /* ── Hero ───────────────────────────────────────────────── */
 .hero {
@@ -266,7 +290,7 @@ nav a.active {
 
 .card li {
   font-size: 14px;
-  color: #333;
+  color: var(--card-text);
   line-height: 1.65;
   margin-bottom: 6px;
 }
@@ -285,7 +309,7 @@ nav a.active {
 
 .tag {
   font-size: 12px;
-  color: #444;
+  color: var(--tag-text);
   background: var(--tag-bg);
   border: 1px solid var(--tag-border);
   border-radius: 6px;
@@ -364,6 +388,9 @@ nav a.active {
 .post-body {
   flex: 1;
 }
+
+.post-icon-writing { background: light-dark(#fef3c7, #493e29); }
+.post-icon-research { background: light-dark(#ede9fe, #41384d); }
 
 .post-title {
   font-size: 15px;

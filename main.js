@@ -34,3 +34,29 @@ function triggerFades() {
 document.addEventListener('DOMContentLoaded', () => {
   triggerFades();
 });
+
+/* ── Theme switcher ─────────────────────────────────────── */
+const toggle = document.querySelector('.theme-toggle');
+const root = document.documentElement;
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function updateToggle() {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+  toggle.setAttribute('aria-pressed', String(dark));
+  toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+}
+
+toggle.addEventListener('click', () => {
+  const theme = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+  root.dataset.theme = theme;
+  updateToggle();
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Keep the choice active for this visit.
+  }
+});
+
+systemDark.addEventListener('change', updateToggle);
+updateToggle();
+toggle.hidden = false;
