@@ -84,47 +84,31 @@ nav a.active {
   margin-left: auto;
   min-height: 44px;
   align-items: center;
-  gap: 8px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 14px;
   background: transparent;
-  color: var(--muted);
-  font: inherit;
-  white-space: nowrap;
   cursor: pointer;
 }
 
 .theme-toggle:not([hidden]) { display: inline-flex; }
-.theme-toggle:hover { color: var(--ink); }
 .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .switch-track {
-  width: 30px;
-  height: 18px;
-  padding: 3px;
-  border-radius: 9px;
-  background: var(--muted);
+  border-radius: 14px;
+  color: #fff;
+  background: light-dark(#898885, #454543);
+  box-shadow: inset 0 0 0 1px light-dark(#858481, #686864);
 }
 
-.switch-track::before {
-  content: "";
-  display: block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--bg);
-}
-
-.theme-toggle[aria-checked="true"] .switch-track { background: var(--link); }
-.theme-toggle[aria-checked="true"] .switch-track::before { transform: translateX(12px); }
+.theme-toggle:hover .switch-track { background: light-dark(#777673, #555552); }
+.theme-toggle[aria-checked="true"] .switch-thumb { transform: translateX(26px); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .switch-track::before { transition: transform 150ms ease-out; }
+  .switch-thumb { transition: transform 150ms ease-out; }
 }
 
 @media (forced-colors: active) {
-  .switch-track { outline: 1px solid ButtonText; }
-  .switch-track::before { background: ButtonText; }
+  .switch-track { outline: 1px solid ButtonText; color: ButtonText; }
 }
 
 /* ── Hero ───────────────────────────────────────────────── */
