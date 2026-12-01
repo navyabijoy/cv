@@ -42,12 +42,11 @@ const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
 function updateToggle() {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
-  toggle.setAttribute('aria-pressed', String(dark));
-  toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  toggle.setAttribute('aria-checked', String(dark));
 }
 
 toggle.addEventListener('click', () => {
-  const theme = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+  const theme = toggle.getAttribute('aria-checked') === 'true' ? 'light' : 'dark';
   root.dataset.theme = theme;
   updateToggle();
   try {
