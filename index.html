@@ -16,6 +16,17 @@
   <title>Navya Bijoy — Software Engineer</title>
   <meta name="description"
     content="Navya Bijoy — Software Engineer. Building scalable backend systems and infrastructure.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // The system preference still works when storage is unavailable.
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,6 +41,16 @@
       <a href="#" id="nav-home" class="active" onclick="showView('home'); return false;">Home</a>
       <a href="#" id="nav-projects" onclick="showView('projects'); return false;">Projects</a>
       <a href="#" id="nav-posts" onclick="showView('posts'); return false;">Posts</a>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5 8.5 8.5 0 1 0 9.5 9.5Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+          </g>
+        </svg>
+      </button>
     </nav>
 
     <!-- ════════════════════════════════════════════════════ -->
@@ -177,7 +198,7 @@
               sticky notes, growing it to <b>35 stars</b> and <b>20 contributors</b>.</li>
             <li>Reviewed and merged code for <b>25 pull requests</b>, guiding contributor submissions and maintaining
               code quality across the repo.</li>
-            <li>Grew adoption to <b>300+ downloads</b>, driving feature direction and prioritizing community-suggested
+            <li>Grew adoption to <b>900+ downloads</b>, driving feature direction and prioritizing community-suggested
               improvements.</li>
           </ul>
           <div class="tags">
@@ -324,12 +345,58 @@
 
       <div class="card fade">
         <div class="card-header">
+          <div class="card-icon"><img src="crumbs.jpg" alt=""></div>
+          <div class="card-meta">
+            <div class="card-title"><a href="https://github.com/navyabijoy/crumbs" target="_blank"
+                rel="noopener">Crumbs</a></div>
+            <div class="card-date">A visual guide to your first open-source issue</div>
+          </div>
+        </div>
+        <ul>
+          <li>Built an open-source agent skill that guides contributors through <b>3–6 key locations</b> in the
+            code behind an issue. The project earned <b>29 GitHub stars</b>.</li>
+          <li>Linked findings to the relevant code and labeled the evidence, so readers can tell which behaviors
+            were reproduced in a test and which still need checking.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Agent Skills</span>
+          <span class="tag">Open Source</span>
+        </div>
+      </div>
+
+      <div class="card fade">
+        <div class="card-header">
+          <div class="card-icon"><img src="gecko.jpg" alt=""></div>
+          <div class="card-meta">
+            <div class="card-title"><a href="https://github.com/navyabijoy/meta-hack" target="_blank"
+                rel="noopener">Gecko</a></div>
+            <div class="card-date">From a screen recording to a tested bug fix</div>
+          </div>
+        </div>
+        <ul>
+          <li>Built a GitHub App that replays a screen recording in Chrome and opens a pull request with
+            a Playwright regression test and a verified fix.</li>
+          <li>Fixed <b>3 of 3 bugs</b> from scripted recordings of a demo app. All three fixes passed hidden
+            tests, with a median of <b>2 min 19 sec</b> from video to verified fix.
+            <a href="https://github.com/navyabijoy/meta-hack/blob/1c4ec9edc8b8f9c343c6af9581815a1b3e407515/eval/results.md">Evaluation results</a></li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Playwright</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">GitHub Apps</span>
+        </div>
+      </div>
+
+      <div class="card fade">
+        <div class="card-header">
           <div class="card-icon">
             <img src="image16.png" alt="Icon">
           </div>
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/foresight" target="_blank"
                 rel="noopener">Foresight: ML-Driven Predictive Self-Healing Platform</a></div>
+            <div class="card-date">Spots early signs of an outage and starts recovery</div>
           </div>
         </div>
         <ul>
@@ -360,6 +427,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/chaosline" target="_blank"
                 rel="noopener">Chaosline: AI Agent Safety Testing Framework</a></div>
+            <div class="card-date">Tests how AI agents respond when their tools fail</div>
           </div>
         </div>
         <ul>
@@ -389,6 +457,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/bellwether" target="_blank"
                 rel="noopener">Bellwether: Self Managing API</a></div>
+            <div class="card-date">Finds the lines of code affected by an API change</div>
           </div>
         </div>
         <ul>
@@ -415,6 +484,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/conduit-go" target="_blank"
                 rel="noopener">Conduit: SaaS Integration Gateway</a></div>
+            <div class="card-date">Connects GitHub, Slack, and Stripe through one Go SDK</div>
           </div>
         </div>
         <ul>
@@ -440,6 +510,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/k8s-self-healing-platform" target="_blank"
                 rel="noopener">k8s Self-Healing Platform</a></div>
+            <div class="card-date">Turns cluster alerts into automatic repairs</div>
           </div>
         </div>
         <ul>
@@ -466,6 +537,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/mireye-anchorpoint" target="_blank"
                 rel="noopener">Anchorpoint: Real-Time Geospatial Facility Siting Tool</a></div>
+            <div class="card-date">Ranks potential facility sites using local demand</div>
           </div>
         </div>
         <ul>
@@ -493,6 +565,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/job-processor" target="_blank"
                 rel="noopener">Fault-Tolerant Background Job Processing Service</a></div>
+            <div class="card-date">Queues background work and retries failed jobs</div>
           </div>
         </div>
         <ul>
@@ -519,6 +592,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/recallai" target="_blank"
                 rel="noopener">recallAI: Agentic Knowledge-Graph Memory System</a></div>
+            <div class="card-date">Turns browsing history into a searchable knowledge graph</div>
           </div>
         </div>
         <ul>
@@ -544,6 +618,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/mern-project" target="_blank"
                 rel="noopener">Encore: AI-Powered Semantic Recommendation Marketplace</a></div>
+            <div class="card-date">Helps shoppers find products by describing what they want</div>
           </div>
         </div>
         <ul>
@@ -568,6 +643,7 @@
           <div class="card-meta">
             <div class="card-title"><a href="https://github.com/navyabijoy/pantry-management" target="_blank"
                 rel="noopener">StockUp - AI Pantry Management System</a></div>
+            <div class="card-date">Recognizes pantry items and suggests recipes that use them</div>
           </div>
         </div>
         <ul>
@@ -596,7 +672,7 @@
       </div>
 
       <div class="post-item fade">
-        <div class="post-icon" style="background: #fef3c7;">📝</div>
+        <div class="post-icon post-icon-writing">📝</div>
         <div class="post-body">
           <a class="post-title"
             href="https://medium.com/@navyabijoy2004/building-retrieval-augmented-generation-based-chatbots-part-1-bea33e8ad078">Building
@@ -607,7 +683,7 @@
       </div>
 
       <div class="post-item fade">
-        <div class="post-icon" style="background: #ede9fe;">🧠</div>
+        <div class="post-icon post-icon-research">🧠</div>
         <div class="post-body">
           <a class="post-title"
             href="https://medium.com/@navyabijoy2004/unraveling-tidy-data-lessons-from-hadley-wickhams-research-e9a496e4b021">Unraveling
